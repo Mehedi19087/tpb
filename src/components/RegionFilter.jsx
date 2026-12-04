@@ -3,10 +3,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { MapPin, Search } from "lucide-react";
 import { divisions } from "@/data/locations";
+import { districtSlug } from "@/lib/districts";
 
-export default function RegionFilter() {
-  const [division, setDivision] = useState("");
-  const [district, setDistrict] = useState("");
+export default function RegionFilter({ category, initialDivision, initialDistrict }) {
+  const [division, setDivision] = useState(initialDivision);
+  const [district, setDistrict] = useState(initialDistrict);
   const router = useRouter();
   const selected = divisions.find((d) => d.name === division);
 
@@ -15,12 +16,11 @@ export default function RegionFilter() {
       className="my-6 rounded-[4px] border border-[#E5E7EB] border-l-4 border-l-[#C8102E] bg-[#F8F9FA] p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-3.5"
       onSubmit={(e) => {
         e.preventDefault();
-        router.push(
-          `/category/samagrabangladesh?${new URLSearchParams({
-            division,
-            district,
-          })}`,
-        );
+        const params = new URLSearchParams();
+        if (division) params.set("division", division);
+        if (district) params.set("district", district);
+        const path = `/category/${encodeURIComponent(category)}`;
+        router.push(params.size ? `${path}?${params}` : path);
       }}
     >
       <div className="flex items-center gap-2 md:mr-auto shrink-0">
@@ -57,7 +57,7 @@ export default function RegionFilter() {
         >
           <option value="">জেলা নির্বাচন</option>
           {selected?.districts.map((d) => (
-            <option key={d.name}>{d.name}</option>
+            <option key={d.name} value={districtSlug(d.name)}>{d.name}</option>
           ))}
         </select>
 

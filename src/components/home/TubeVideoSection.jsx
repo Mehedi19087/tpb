@@ -25,7 +25,7 @@ export default function TubeVideoSection({ articles = [] }) {
   return (
     <section
       aria-label="ভিডিও ও প্রোগ্রাম"
-      className="w-full bg-[#181A1E] text-white py-10 sm:py-12 my-8"
+      className="tpb-showcase tone-purple w-full text-white py-10 sm:py-12 my-8"
     >
       <div className="max-w-[1320px] mx-auto px-4">
         <SectionRibbon
@@ -64,7 +64,7 @@ export default function TubeVideoSection({ articles = [] }) {
 
                     {/* Crimson Play Button Overlay */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-12 h-12 rounded-full bg-[#C8102E]/95 text-white flex items-center justify-center shadow-lg ring-4 ring-white/20 group-hover:scale-110 group-hover:bg-[#A30D25] transition-all duration-200">
+                      <span className="w-12 h-12 rounded-full tpb-topic-badge text-white flex items-center justify-center shadow-lg ring-4 ring-white/20 group-hover:scale-110 group-hover:bg-[#A30D25] transition-all duration-200">
                         <Play size={20} fill="currentColor" className="ml-0.5" />
                       </span>
                     </div>

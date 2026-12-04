@@ -38,13 +38,9 @@ export default async function PhotoPage() {
       </div>
 
       <main className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-4 pb-14">
-        {/* Centered Crimson Ribbon Header */}
-        <div className="relative flex items-center justify-center my-5">
-          <div
-            className="absolute inset-x-0 top-1/2 h-[1px] bg-[#E2E8F0]"
-            aria-hidden="true"
-          />
-          <h1 className="relative z-10 bg-[#C8102E] text-white px-7 py-2 text-[22px] sm:text-[26px] font-bold tracking-tight rounded-[4px] inline-flex items-center gap-2 shadow-xs">
+        {/* Page heading */}
+        <div className="tpb-page-heading tone-rose">
+          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight inline-flex items-center justify-center gap-2">
             <Camera size={21} aria-hidden="true" />
             ফটো গ্যালারী
           </h1>

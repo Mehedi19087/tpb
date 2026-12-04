@@ -1,9 +1,10 @@
 import { cache } from "react";
 import { normalizeArticle, decodeSegment, formatBengaliCalendarDate } from "./news-format.js";
 import { categoryOrder, DEFAULT_TPB_CATEGORIES } from "./navigation.js";
+import { withPublicationCredits } from "./publication.js";
 
 export const API_BASE = (
-  process.env.NEWS_API_BASE_URL || "https://newspaper-web-production.up.railway.app"
+  process.env.NEWS_API_BASE_URL || "https://newspaper.167.86.79.144.sslip.io"
 ).replace(/\/+$/, "");
 export const TENANT_SLUG = process.env.NEWS_TENANT_SLUG || "tpb";
 
@@ -92,16 +93,6 @@ export const getArticle = cache(async (slug) => {
 
 export const DEFAULT_EDITORIAL_BOARD = [
   {
-    id: "default-1",
-    serial: 1,
-    role: "সম্পাদক ও প্রকাশক",
-    name: "সম্পাদকমণ্ডলী",
-    title: "সম্পাদক ও প্রকাশক",
-    extra: "দ্য পলিটিক্যাল ব্রিফ (TPB News)",
-    org: "দ্য পলিটিক্যাল ব্রিফ",
-    featured: true,
-  },
-  {
     id: "default-2",
     serial: 2,
     role: "নির্বাহী সম্পাদক",
@@ -127,12 +118,12 @@ export const getEditorialBoard = cache(async () => {
   try {
     const rows = await list("editorial-board/");
     if (Array.isArray(rows) && rows.length > 0) {
-      return rows;
+      return withPublicationCredits(rows);
     }
   } catch {
     // Fallback to default board if endpoint is unavailable.
   }
-  return [...DEFAULT_EDITORIAL_BOARD];
+  return withPublicationCredits(DEFAULT_EDITORIAL_BOARD);
 });
 
 export const getCategoryArticles = cache(async (slug, district = "") => {

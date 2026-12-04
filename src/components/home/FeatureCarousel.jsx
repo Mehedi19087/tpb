@@ -1,5 +1,6 @@
 "use client";
 
+import { getCategoryTone } from "@/lib/category-tone";
 import { useRef } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
@@ -23,7 +24,7 @@ export default function FeatureCarousel({ articles = [] }) {
   return (
     <section
       aria-label="শীর্ষ সংবাদ ক্যারোসেল"
-      className="relative py-5 border-b border-[#E5E7EB] dark:border-slate-800"
+      className="relative py-5"
     >
       <div className="relative group/carousel">
         {/* Prev button */}
@@ -46,7 +47,7 @@ export default function FeatureCarousel({ articles = [] }) {
           {items.map((item) => (
             <article
               key={item.id}
-              className="group snap-start shrink-0 w-[78%] sm:w-[calc((100%-16px)/2)] md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-64px)/5)] flex flex-col"
+              className={`tpb-feature-card ${getCategoryTone(item.category, item.categoryLabel)} group snap-start shrink-0 w-[78%] sm:w-[calc((100%-16px)/2)] md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-64px)/5)] flex flex-col`}
             >
               <Link
                 href={`/news/${encodeURIComponent(item.id)}`}
@@ -66,6 +67,10 @@ export default function FeatureCarousel({ articles = [] }) {
                     </div>
                   )}
                 </div>
+
+                {item.categoryLabel && (
+                  <span className="tpb-topic-chip mt-3">{item.categoryLabel}</span>
+                )}
 
                 <h3 className="mt-2.5 text-[18px] sm:text-[19px] leading-[1.38] font-bold text-[#111315] dark:text-slate-100 group-hover:text-[#C8102E] dark:group-hover:text-[#FF4D6A] transition-colors line-clamp-3">
                   {item.isLive && (

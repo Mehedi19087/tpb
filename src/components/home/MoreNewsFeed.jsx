@@ -12,7 +12,7 @@ export default function MoreNewsFeed({ articles = [], popular = [] }) {
   return (
     <section
       aria-label="আরও খবর"
-      className="max-w-[1320px] mx-auto px-4 py-8 sm:py-10"
+      className="tone-blue max-w-[1320px] mx-auto px-4 py-8 sm:py-10"
     >
       <SectionRibbon
         title="আরও খবর"
@@ -95,7 +95,7 @@ export default function MoreNewsFeed({ articles = [], popular = [] }) {
         <aside className="lg:sticky lg:top-24 space-y-6">
           <PublicAd slot="SIDEBAR" />
 
-          <div className="bg-[#F9FAFB] dark:bg-slate-900/70 border border-[#E5E7EB] dark:border-slate-800 rounded-[4px] p-4">
+          <div className="tpb-news-panel tone-amber">
             <SectionRibbon title="জনপ্রিয় সংবাদ" compact />
 
             <ol className="divide-y divide-[#E5E7EB] dark:divide-slate-800 list-none m-0 p-0">

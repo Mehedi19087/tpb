@@ -16,9 +16,8 @@ function SearchContent({ todayOnly = false }) {
   const [query, setQuery] = useState(params.get("q") || "");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("newest");
-  const [date, setDate] = useState(
-    todayOnly ? publicationDate(new Date()) : params.get("date") || "",
-  );
+  const [selectedDate, setDate] = useState(params.get("date") || "");
+  const date = todayOnly ? publicationDate(new Date()) : selectedDate;
   const [author, setAuthor] = useState("");
   const [limit, setLimit] = useState(10);
 
@@ -45,19 +44,20 @@ function SearchContent({ todayOnly = false }) {
     setCategory("all");
     setDate("");
     setAuthor("");
+    setSort("newest");
     setLimit(10);
+    const url = new URL(location.href);
+    url.searchParams.delete("q");
+    url.searchParams.delete("date");
+    history.replaceState(null, "", url);
   }
 
   return (
     <main className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-4 pb-14">
       <div className="max-w-4xl mx-auto">
-        {/* Centered Crimson Ribbon Header */}
-        <div className="relative flex items-center justify-center my-5">
-          <div
-            className="absolute inset-x-0 top-1/2 h-[1px] bg-[#E2E8F0]"
-            aria-hidden="true"
-          />
-          <h1 className="relative z-10 bg-[#C8102E] text-white px-7 py-2 text-[22px] sm:text-[26px] font-bold tracking-tight rounded-[4px] shadow-xs">
+        {/* Page heading */}
+        <div className="tpb-page-heading tone-blue">
+          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight">
             {todayOnly ? "আজকের সংবাদ" : "সংবাদ খুঁজুন"}
           </h1>
         </div>
@@ -74,7 +74,7 @@ function SearchContent({ todayOnly = false }) {
               query
                 ? url.searchParams.set("q", query)
                 : url.searchParams.delete("q");
-              date
+              !todayOnly && date
                 ? url.searchParams.set("date", date)
                 : url.searchParams.delete("date");
               history.replaceState(null, "", url);
@@ -101,20 +101,22 @@ function SearchContent({ todayOnly = false }) {
             </button>
           </form>
 
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <label className="flex flex-col gap-1 text-[13px] font-bold text-[#4A5568]">
-              তারিখ
-              <input
-                type="date"
-                aria-label="প্রকাশের তারিখ"
-                value={date}
-                onChange={(e) => {
-                  setDate(e.target.value);
-                  setLimit(10);
-                }}
-                className="h-10 rounded-[4px] border border-[#D1D5DB] bg-white px-3 text-[15px] font-normal text-[#111315] focus:border-[#C8102E] focus:outline-none"
-              />
-            </label>
+          <div className={`mt-4 grid grid-cols-1 gap-3 ${todayOnly ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+            {!todayOnly && (
+              <label className="flex flex-col gap-1 text-[13px] font-bold text-[#4A5568]">
+                তারিখ
+                <input
+                  type="date"
+                  aria-label="প্রকাশের তারিখ"
+                  value={date}
+                  onChange={(e) => {
+                    setDate(e.target.value);
+                    setLimit(10);
+                  }}
+                  className="h-10 rounded-[4px] border border-[#D1D5DB] bg-white px-3 text-[15px] font-normal text-[#111315] focus:border-[#C8102E] focus:outline-none"
+                />
+              </label>
+            )}
 
             <label className="flex flex-col gap-1 text-[13px] font-bold text-[#4A5568]">
               লেখক

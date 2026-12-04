@@ -2,6 +2,7 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import { AdSlot } from "@/components/common/NewsElements";
 import { getEditorialBoard } from "@/lib/news";
+import { OFFICE_ADDRESS } from "@/lib/publication";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -12,14 +13,12 @@ const pages = {
     paragraphs: [
       "দ্য পলিটিক্যাল ব্রিফ (The Political Brief — TPB NEWS) বাংলাদেশের রাজনীতি, নীতিনির্ধারণ, অর্থনীতি, কূটনীতি, জাতীয় ও আন্তর্জাতিক অঙ্গনের বস্তুনিষ্ঠ সংবাদ ও গভীর বিশ্লেষণ প্রকাশের একটি স্বাধীন ডিজিটাল সংবাদমাধ্যম।",
       "আমাদের মূলমন্ত্র — “শিরোনামের বাইরে বিশ্লেষণের গভীরে”। দ্রুতগতির সংবাদের ভিড়ে পাঠকদের কাছে তথ্যভিত্তিক, নিরপেক্ষ ও প্রেক্ষাপটসমৃদ্ধ সাংবাদিকতা পৌঁছে দেওয়াই আমাদের লক্ষ্য।",
-      "প্রকাশক ও সম্পাদকীয় পর্ষদ: দ্য পলিটিক্যাল ব্রিফ (TPB NEWS), ঢাকা, বাংলাদেশ।",
     ],
   },
   contact: {
     title: "যোগাযোগ",
     subtitle: "বার্তা কক্ষ ও পাঠক যোগাযোগ — The Political Brief (TPB NEWS)",
     paragraphs: [
-      "বার্তা ও সম্পাদকীয় দপ্তর: দ্য পলিটিক্যাল ব্রিফ (TPB NEWS), ঢাকা, বাংলাদেশ।",
       "সংবাদ, মতামত, প্রেস বিজ্ঞপ্তি বা সংশোধনীর জন্য ইমেইল করুন: newsroom@thepoliticalbrief.com",
       "ওয়েবসাইট: https://thepoliticalbrief.com",
     ],
@@ -69,20 +68,7 @@ export default async function Info({ params }) {
   const p = pages[section];
   if (!p) notFound();
 
-  let paragraphs = p.paragraphs;
-  if (section === "about") {
-    const board = await getEditorialBoard();
-    if (board.length > 0) {
-      paragraphs = [
-        p.paragraphs[0],
-        p.paragraphs[1],
-        ...board.map((m) => {
-          const details = [m.title, m.extra, m.org].filter(Boolean).join(", ");
-          return `${m.role}: ${m.name}${details ? ` — ${details}` : ""}।`;
-        }),
-      ];
-    }
-  }
+  const board = section === "about" ? await getEditorialBoard() : [];
 
   return (
     <>
@@ -91,13 +77,9 @@ export default async function Info({ params }) {
         <AdSlot />
       </div>
       <main className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-4 pb-16">
-        {/* Centered Crimson Ribbon Header */}
-        <div className="relative flex items-center justify-center my-5">
-          <div
-            className="absolute inset-x-0 top-1/2 h-[1px] bg-[#E2E8F0]"
-            aria-hidden="true"
-          />
-          <h1 className="relative z-10 bg-[#C8102E] text-white px-7 py-2 text-[22px] sm:text-[26px] font-bold tracking-tight rounded-[4px] shadow-xs">
+        {/* Page heading */}
+        <div className="tpb-page-heading tone-indigo">
+          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight">
             {p.title}
           </h1>
         </div>
@@ -109,9 +91,41 @@ export default async function Info({ params }) {
             </p>
           )}
           <div className="space-y-4 text-[18px] leading-[1.8] text-[#1F2937]">
-            {paragraphs.map((t, idx) => (
+            {section === "contact" && (
+              <address className="not-italic">
+                <strong className="block">বার্তা ও সম্পাদকীয় দপ্তর</strong>
+                {OFFICE_ADDRESS}
+              </address>
+            )}
+            {p.paragraphs.map((t, idx) => (
               <p key={idx}>{t}</p>
             ))}
+            {board.length > 0 && (
+              <section className="space-y-3 border-t border-slate-200 pt-4">
+                <h2 className="text-xl">সম্পাদনা পরিষদ</h2>
+                {board.map((member) => {
+                  const details = [
+                    member.title !== member.role && member.title,
+                    member.extra,
+                    member.org,
+                  ].filter(Boolean).join(", ");
+                  return (
+                    <div key={member.id || `${member.role}-${member.name}`}>
+                      <p>
+                        <strong>{member.role}: {member.name}</strong>
+                        {details && ` — ${details}`}
+                      </p>
+                      {member.englishName && (
+                        <p className="text-base text-slate-600" lang="en">
+                          {member.englishRole}: {member.englishName}
+                          {member.englishTitle && ` — ${member.englishTitle}`}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </section>
+            )}
           </div>
 
           <div className="mt-8 pt-5 border-t border-[#E5E7EB] flex flex-wrap gap-2">

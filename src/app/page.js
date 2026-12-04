@@ -61,7 +61,7 @@ export default async function Home() {
         <PublicAd slot="BANNER_TOP" />
       </div>
 
-      <main className="flex-1 bg-white dark:bg-[#111315] text-[#111315] dark:text-slate-100">
+      <main className="tpb-home flex-1 text-[#111315] dark:text-slate-100">
         <h1 className="sr-only">
           TPB News — দ্য পলিটিক্যাল ব্রিফ | The Political Brief
         </h1>

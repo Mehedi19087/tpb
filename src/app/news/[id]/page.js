@@ -1,3 +1,4 @@
+import { getCategoryTone } from "@/lib/category-tone";
 import Link from "next/link";
 import { decodeSegment } from "@/lib/news-format";
 import { notFound } from "next/navigation";
@@ -118,7 +119,7 @@ export default async function Article({ params }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_340px] gap-8 items-start">
           {/* Main Article Column (~74%) */}
-          <article className="min-w-0 bg-white">
+          <article className={`tpb-article-panel ${getCategoryTone(article.category, article.categoryLabel)} min-w-0 bg-white`}>
             {/* Print-Only Header */}
             <div
               className="hidden print:block border-b-2 border-[#111315] pb-3 mb-5"
@@ -133,13 +134,13 @@ export default async function Article({ params }) {
             </div>
 
             <header className="mb-6">
-              {/* Skewed Crimson Parallelogram Category Badge */}
+              {/* Category badge */}
               <div className="mb-3.5">
                 <Link
                   href={`/category/${article.category}`}
-                  className="inline-block bg-[#C8102E] hover:bg-[#A00D24] text-white px-4 py-1 -skew-x-12 rounded-[2px] transition-colors"
+                  className="tpb-topic-badge inline-block text-white px-4 py-1.5 rounded-md transition-colors"
                 >
-                  <span className="inline-block skew-x-12 text-[13.5px] font-bold tracking-wide">
+                  <span className="inline-block text-[13.5px] font-bold tracking-wide">
                     {article.categoryLabel}
                   </span>
                 </Link>

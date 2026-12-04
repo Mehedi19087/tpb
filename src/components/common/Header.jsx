@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Home,
   Menu,
-  PlayCircle,
   Search,
   Shield,
   X,
@@ -26,14 +25,20 @@ const SPECIAL_DRAWER_LINKS = [
   { label: "আজকের সংবাদ", href: "/newstoday" },
   { label: "ফটো গ্যালারি", href: "/photostory" },
   { label: "ভিডিও", href: "/tube" },
-  { label: "আর্কাইভ", href: "/archive-calendar" },
+  { label: "সংবাদ আর্কাইভ", href: "/archive" },
+  { label: "আর্কাইভ ক্যালেন্ডার", href: "/archive-calendar" },
   { label: "প্রিন্ট সংস্করণ", href: "/print" },
   { label: "English", href: "/en" },
+  { label: "আমাদের সম্পর্কে", href: "/about" },
+  { label: "যোগাযোগ", href: "/contact" },
 ];
 
 export default function Header({ english = false }) {
   const { categories = [], dateLabel, bengaliDateLabel } = useNews();
   const navItems = navigationItems(categories);
+  const specialLinks = SPECIAL_DRAWER_LINKS.filter(
+    (link) => !navItems.some((item) => item.href === link.href)
+  );
   const [drawerPath, setDrawerPath] = useState(null);
   const [searchPath, setSearchPath] = useState(null);
   const [query, setQuery] = useState("");
@@ -107,10 +112,6 @@ export default function Header({ english = false }) {
               imgClassName="h-[44px] w-auto object-contain"
             />
             <div className="tpb-mobile-actions">
-              <Link href="/tube" className="tpb-mobile-video-pill">
-                <span>Live TV</span>
-                <PlayCircle size={14} className="shrink-0" />
-              </Link>
               <button
                 type="button"
                 onClick={() => setSearchOpen((prev) => !prev)}
@@ -118,7 +119,7 @@ export default function Header({ english = false }) {
                 aria-label="সংবাদ খুঁজুন"
                 aria-expanded={searchOpen}
               >
-                <Search size={18} />
+                <Search size={19} />
               </button>
               <button
                 type="button"
@@ -132,77 +133,75 @@ export default function Header({ english = false }) {
           </div>
         </div>
 
-        {/* Desktop 3-Column Masthead (ajkerkhobor24bd exact pattern) */}
+        {/* Desktop 3-Column Masthead */}
         <div className="tpb-masthead">
           <div className="site-width tpb-masthead-inner">
-            {/* Left: Compact circular black social icons + Bangla date */}
+            {/* Left: Social icons */}
             <div className="tpb-masthead-left">
               <div className="tpb-masthead-socials">
                 <a
                   href="https://www.facebook.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="tpb-social-circle"
+                  className="tpb-social-circle is-facebook"
                   aria-label="Facebook"
                   title="Facebook"
                 >
-                  <FacebookIcon size={12} />
+                  <FacebookIcon size={13} />
                 </a>
                 <a
                   href="https://www.youtube.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="tpb-social-circle"
+                  className="tpb-social-circle is-youtube"
                   aria-label="YouTube"
                   title="YouTube"
                 >
-                  <YoutubeIcon size={12} />
+                  <YoutubeIcon size={13} />
                 </a>
                 <a
                   href="https://www.instagram.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="tpb-social-circle"
+                  className="tpb-social-circle is-instagram"
                   aria-label="Instagram"
                   title="Instagram"
                 >
-                  <InstagramIcon size={12} />
+                  <InstagramIcon size={13} />
                 </a>
                 <a
                   href="https://x.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="tpb-social-circle"
+                  className="tpb-social-circle is-x"
                   aria-label="X"
                   title="X"
                 >
-                  <TwitterIcon size={11} />
+                  <TwitterIcon size={12} />
                 </a>
-              </div>
-              <div className="tpb-masthead-dates">
-                {dateLabel && (
-                  <span className="tpb-date-gregorian">
-                    {dateLabel}
-                    {bengaliDateLabel ? ` | ${bengaliDateLabel}` : ""}
-                  </span>
-                )}
               </div>
             </div>
 
-            {/* Center: Clean borderless TPB Masthead Wordmark */}
+            {/* Center: Clean TPB Masthead Wordmark */}
             <div className="tpb-masthead-center">
               <Brand
                 english={english}
-                imgClassName="h-[72px] md:h-[82px] w-auto object-contain"
+                imgClassName="h-[70px] md:h-[80px] w-auto object-contain"
               />
             </div>
 
-            {/* Right: Clean outlined crimson Live TV button */}
+            {/* Right: Bangla & Gregorian date */}
             <div className="tpb-masthead-right">
-              <Link href="/tube" className="tpb-video-cta">
-                <span>Live TV</span>
-                <PlayCircle size={15} className="shrink-0" />
-              </Link>
+              {(dateLabel || bengaliDateLabel) && (
+                <div className="tpb-masthead-dates" lang="bn">
+                  {dateLabel && (
+                    <span className="tpb-date-gregorian">{dateLabel}</span>
+                  )}
+                  {bengaliDateLabel && (
+                    <span className="tpb-date-bangla">{bengaliDateLabel}</span>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -317,8 +316,8 @@ export default function Header({ english = false }) {
           )}
         </nav>
 
-        {/* Slim Dismissible Breaking Ticker (only renders if breaking stories exist) */}
-        <BreakingTicker />
+        {/* শিরোনাম (Sironam) Headlines Marquee Bar */}
+        <BreakingTicker english={english} />
       </header>
 
       {/* Slide-over Navigation Drawer */}
@@ -393,7 +392,7 @@ export default function Header({ english = false }) {
 
               <p className="tpb-drawer-label mt-6">বিশেষ বিভাগ</p>
               <div className="tpb-drawer-grid">
-                {SPECIAL_DRAWER_LINKS.map((item) => (
+                {specialLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}

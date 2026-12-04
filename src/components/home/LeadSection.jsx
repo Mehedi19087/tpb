@@ -23,7 +23,7 @@ export default function LeadSection({
     <section aria-label="প্রধান সংবাদ" className="py-7 border-b border-[#E5E7EB] dark:border-slate-800">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,30fr)_minmax(0,47fr)_minmax(0,23fr)] gap-6 lg:gap-7 items-start">
         {/* Left Column (~30%): হাইলাইটস */}
-        <div className="order-2 lg:order-1 lg:border-r lg:border-[#E5E7EB] dark:lg:border-slate-800 lg:pr-6">
+        <div className="tpb-news-panel tone-purple order-2 lg:order-1">
           <SectionRibbon title="হাইলাইটস" compact />
 
           {highlights.length > 0 ? (
@@ -171,7 +171,7 @@ export default function LeadSection({
         </div>
 
         {/* Right Column (~23%): সর্বশেষ Compact List + Sidebar Ad */}
-        <aside className="order-3 lg:border-l lg:border-[#E5E7EB] dark:lg:border-slate-800 lg:pl-6">
+        <aside className="tpb-news-panel tone-blue order-3">
           <SectionRibbon title="সর্বশেষ" href="/archive" compact />
 
           {latest.length > 0 && (

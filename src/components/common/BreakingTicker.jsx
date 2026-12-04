@@ -1,58 +1,73 @@
 "use client";
 
-import { useState } from "react";
+import { getCategoryTone } from "@/lib/category-tone";
 import Link from "next/link";
-import { X } from "lucide-react";
 import { useNews } from "@/components/news/NewsProvider";
 
-export default function BreakingTicker() {
+const MAX_SIRONAM_ITEMS = 10;
+
+export default function BreakingTicker({ english = false }) {
   const { articles = [] } = useNews();
-  const [dismissed, setDismissed] = useState(false);
 
-  const breakingStories = articles.filter((a) => a.isLive).slice(0, 8);
+  const breaking = [];
+  const regular = [];
+  const seen = new Set();
 
-  if (dismissed || breakingStories.length === 0) {
-    return null;
+  for (const article of articles) {
+    if (!article?.id || !article?.title || seen.has(article.id)) continue;
+    seen.add(article.id);
+    if (article.isLive) {
+      breaking.push(article);
+    } else {
+      regular.push(article);
+    }
   }
 
+  const tickerItems = [...breaking, ...regular].slice(0, MAX_SIRONAM_ITEMS);
+
+  const scrolls = tickerItems.length > 1;
+  const displayedItems = scrolls ? [...tickerItems, ...tickerItems] : tickerItems;
+  const badgeText = english ? "Headlines" : "শিরোনাম";
+  const regionLabel = english ? "Top Headlines" : "শিরোনাম সংবাদ";
+  const emptyText = english
+    ? "No headlines available right now."
+    : "এই মুহূর্তে কোনো শিরোনাম পাওয়া যাচ্ছে না।";
+
   return (
-    <div
-      className="tpb-breaking-bar"
-      role="region"
-      aria-label="ব্রেকিং নিউজ"
-    >
-      <div className="site-width tpb-breaking-inner">
-        <div className="tpb-breaking-badge">
-          <span className="tpb-breaking-dot" aria-hidden="true" />
-          <span>ব্রেকিং</span>
-        </div>
+    <div className="tpb-sironam-wrap" role="region" aria-label={regionLabel}>
+      <div className="site-width">
+        <div className="tpb-sironam-bar">
+          <span className="tpb-sironam-label">{badgeText}</span>
 
-        <div className="tpb-breaking-viewport">
-          <div className="tpb-breaking-track">
-            {[...breakingStories, ...breakingStories].map((item, idx) => (
-              <Link
-                key={`${item.id}-${idx}`}
-                href={`/news/${encodeURIComponent(item.id)}`}
-                className="tpb-breaking-item"
-                aria-hidden={idx >= breakingStories.length ? "true" : undefined}
-                tabIndex={idx >= breakingStories.length ? -1 : undefined}
-              >
-                <span className="tpb-breaking-sep" aria-hidden="true" />
-                <span>{item.title}</span>
-              </Link>
-            ))}
-          </div>
+          {displayedItems.length === 0 ? (
+            <p className="tpb-sironam-message">{emptyText}</p>
+          ) : (
+            <div className={`tpb-sironam-viewport${scrolls ? "" : " is-static"}`}>
+              <div className="tpb-sironam-track">
+                {displayedItems.map((item, idx) => {
+                  const isClone = idx >= tickerItems.length;
+                  const tone = getCategoryTone(item.category, item.categoryLabel);
+                  return (
+                    <Link
+                      key={`${item.id}-${idx}`}
+                      href={`/news/${encodeURIComponent(item.id)}`}
+                      className="tpb-sironam-item"
+                      aria-hidden={isClone ? "true" : undefined}
+                      tabIndex={isClone ? -1 : undefined}
+                    >
+                      {item.categoryLabel && (
+                        <span className={`tpb-sironam-cat ${tone}`}>
+                          {item.categoryLabel}
+                        </span>
+                      )}
+                      <span className="tpb-sironam-title">{item.title}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
-
-        <button
-          type="button"
-          onClick={() => setDismissed(true)}
-          className="tpb-breaking-close"
-          aria-label="ব্রেকিং বার বন্ধ করুন"
-          title="বন্ধ করুন"
-        >
-          <X size={16} />
-        </button>
       </div>
     </div>
   );

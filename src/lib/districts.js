@@ -67,3 +67,7 @@ export const districts = [
 ];
 
 export const districtBySlug = (slug) => districts.find((d) => d.slug === slug);
+
+export function districtSlug(value) {
+  return districts.find((district) => district.name.normalize("NFC") === value.normalize("NFC"))?.slug ?? value;
+}

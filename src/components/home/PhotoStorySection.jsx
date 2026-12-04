@@ -27,7 +27,7 @@ export default function PhotoStorySection({ articles = [] }) {
   return (
     <section
       aria-label="ফটো গ্যালারি"
-      className="max-w-[1320px] mx-auto px-4 py-7 border-b border-[#E5E7EB] dark:border-slate-800"
+      className="tpb-category-panel tone-rose mx-auto px-4 sm:px-6 py-7"
     >
       <SectionRibbon
         title="ফটো গ্যালারি"

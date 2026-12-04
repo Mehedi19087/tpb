@@ -1,3 +1,4 @@
+import { getCategoryTone } from "@/lib/category-tone";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import { AdSlot } from "@/components/common/NewsElements";
@@ -10,6 +11,8 @@ import EditorialStory from "@/components/news/EditorialStory";
 import NewsSidebar from "@/components/news/NewsSidebar";
 import NewsState from "@/components/news/NewsState";
 import RegionFilter from "@/components/RegionFilter";
+import { divisions } from "@/data/locations";
+import { districtSlug } from "@/lib/districts";
 
 export async function generateMetadata({ params }) {
   const slug = decodeSegment((await params).slug);
@@ -33,9 +36,9 @@ const REGIONAL_SLUGS = new Set([
 export default async function CategoryPage({ params, searchParams }) {
   const slug = decodeSegment((await params).slug);
   const query = await searchParams;
-  const { articles, categories, error } = await getNewsDataset();
   const destination = categoryHref(slug);
   if (!destination.startsWith("/category/")) redirect(destination);
+  const { articles, categories, error } = await getNewsDataset();
 
   const aliases = {
     sport: "sports",
@@ -51,13 +54,27 @@ export default async function CategoryPage({ params, searchParams }) {
     !categories.some((c) => c.slug === slug) &&
     categories.some((c) => c.slug === aliases[slug])
   ) {
-    redirect(`/category/${aliases[slug]}`);
+    const filters = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+      for (const entry of [value].flat()) {
+        if (entry !== undefined) filters.append(key, entry);
+      }
+    }
+    const path = `/category/${encodeURIComponent(aliases[slug])}`;
+    redirect(filters.size ? `${path}?${filters}` : path);
   }
 
   const category = categories.find((c) => c.slug === slug);
   if (!category && !error) notFound();
 
-  const district = typeof query.district === "string" ? query.district : "";
+  const district = typeof query.district === "string" ? districtSlug(query.district) : "";
+  const division = divisions.find((region) => region.name === query.division);
+  const divisionDistricts = division && new Set(division.districts.map((d) => districtSlug(d.name)));
+  const filters = {
+    ...(division ? { division: division.name } : {}),
+    ...(district ? { district } : {}),
+  };
+  const categoryPath = `/category/${encodeURIComponent(slug)}`;
   const categoryData =
     slug === "jela-songbad"
       ? await getCategoryArticles(slug)
@@ -69,11 +86,13 @@ export default async function CategoryPage({ params, searchParams }) {
   const districtData = district
     ? await getCategoryArticles(slug, district)
     : categoryData;
-  const items = districtData.articles;
+  const items = divisionDistricts && !district
+    ? all.filter((article) => article.districts.some((d) => divisionDistricts.has(d.slug)))
+    : districtData.articles;
   const loadError = error || categoryData.error || districtData.error;
   const pageCount = Math.ceil(items.length / 12);
   const page = Math.min(
-    Math.max(1, Number(query.page) || 1),
+    Math.max(1, Math.trunc(Number(query.page)) || 1),
     Math.max(1, pageCount),
   );
   const feed = items.slice((page - 1) * 12, page * 12);
@@ -88,7 +107,7 @@ export default async function CategoryPage({ params, searchParams }) {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-3">
         <AdSlot />
       </div>
-      <main className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-4 pb-14">
+      <main className={`tpb-listing ${getCategoryTone(slug)} max-w-[1320px] mx-auto px-4 sm:px-6 pt-4 pb-14`}>
         {/* Breadcrumb */}
         <nav
           className="flex items-center gap-2 text-[13.5px] text-[#6B7280] mb-3"
@@ -103,13 +122,9 @@ export default async function CategoryPage({ params, searchParams }) {
           </span>
         </nav>
 
-        {/* Centered Crimson Ribbon Header */}
-        <div className="relative flex items-center justify-center my-5">
-          <div
-            className="absolute inset-x-0 top-1/2 h-[1px] bg-[#E2E8F0]"
-            aria-hidden="true"
-          />
-          <h1 className="relative z-10 bg-[#C8102E] text-white px-7 py-2 text-[22px] sm:text-[26px] font-bold tracking-tight rounded-[4px] shadow-xs">
+        {/* Page heading */}
+        <div className="tpb-page-heading">
+          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight">
             {category?.name || "বিভাগ"}
           </h1>
         </div>
@@ -118,7 +133,16 @@ export default async function CategoryPage({ params, searchParams }) {
         </p>
 
         {/* Regional Filter for Country / Regional Categories */}
-        {showRegionFilter && <RegionFilter />}
+        {showRegionFilter && (
+          <RegionFilter
+            key={JSON.stringify([slug, division?.name, district])}
+            category={slug}
+            initialDivision={division?.name || divisions.find((region) =>
+              region.districts.some((d) => districtSlug(d.name) === district)
+            )?.name || ""}
+            initialDistrict={district}
+          />
+        )}
 
         {/* District Sub-Filters */}
         {districts.length > 0 && (
@@ -127,10 +151,10 @@ export default async function CategoryPage({ params, searchParams }) {
             aria-label="জেলার সংবাদ"
           >
             <Link
-              aria-current={!district ? "page" : undefined}
-              href={`/category/${slug}`}
+              aria-current={!district && !division ? "page" : undefined}
+              href={categoryPath}
               className={`px-3.5 py-1.5 rounded-[4px] text-[14px] font-semibold border transition-colors ${
-                !district
+                !district && !division
                   ? "bg-[#C8102E] text-white border-[#C8102E]"
                   : "bg-[#F8F9FA] text-[#111315] border-[#E5E7EB] hover:border-[#C8102E] hover:text-[#C8102E]"
               }`}
@@ -141,7 +165,7 @@ export default async function CategoryPage({ params, searchParams }) {
               <Link
                 key={d.slug}
                 aria-current={district === d.slug ? "page" : undefined}
-                href={`/category/${slug}?district=${encodeURIComponent(d.slug)}`}
+                href={`${categoryPath}?${new URLSearchParams({ district: d.slug })}`}
                 className={`px-3.5 py-1.5 rounded-[4px] text-[14px] font-semibold border transition-colors ${
                   district === d.slug
                     ? "bg-[#C8102E] text-white border-[#C8102E]"
@@ -220,8 +244,8 @@ export default async function CategoryPage({ params, searchParams }) {
                       <Link
                         key={i}
                         aria-current={active ? "page" : undefined}
-                        href={`/category/${slug}?${new URLSearchParams({
-                          ...(district ? { district } : {}),
+                        href={`${categoryPath}?${new URLSearchParams({
+                          ...filters,
                           page: String(i + 1),
                         })}`}
                         className={`min-w-[40px] h-10 px-3 rounded-[4px] text-[15px] font-bold flex items-center justify-center border transition-colors ${

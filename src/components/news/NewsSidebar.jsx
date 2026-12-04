@@ -1,3 +1,4 @@
+import { getCategoryTone } from "@/lib/category-tone";
 import Link from "next/link";
 import PublicAd from "./PublicAd";
 import { SectionRibbon } from "@/components/common/NewsElements";
@@ -17,7 +18,7 @@ function SidebarListItem({ article }) {
         )}
         <div className="tpb-sidebar-copy">
           {article.categoryLabel && (
-            <span className="tpb-sidebar-kicker">{article.categoryLabel}</span>
+            <span className={`tpb-topic-chip ${getCategoryTone(article.category, article.categoryLabel)}`}>{article.categoryLabel}</span>
           )}
           <h3>{article.title}</h3>
         </div>
@@ -42,7 +43,7 @@ export default function NewsSidebar({
       <PublicAd slot="SIDEBAR" />
 
       {related.length > 0 && (
-        <section className="tpb-sidebar-widget">
+        <section className="tpb-sidebar-widget tone-teal">
           <SectionRibbon title="সম্পর্কিত খবর" />
           <ul className="tpb-sidebar-list">
             {related.map((article) => (
@@ -53,7 +54,7 @@ export default function NewsSidebar({
       )}
 
       {latest.length > 0 && (
-        <section className="tpb-sidebar-widget">
+        <section className="tpb-sidebar-widget tone-blue">
           <SectionRibbon title="সর্বশেষ" href="/archive" moreLabel="সব খবর" />
           <ul className="tpb-sidebar-list">
             {latest.map((article) => (
@@ -64,7 +65,7 @@ export default function NewsSidebar({
       )}
 
       {mostRead.length > 0 && (
-        <section className="tpb-sidebar-widget">
+        <section className="tpb-sidebar-widget tone-amber">
           <SectionRibbon title="সর্বাধিক পঠিত" />
           <ul className="tpb-sidebar-list">
             {mostRead.map((article) => (

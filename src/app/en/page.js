@@ -18,12 +18,8 @@ export default function English() {
         className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-6 pb-16"
         lang="en"
       >
-        <div className="relative flex items-center justify-center my-5">
-          <div
-            className="absolute inset-x-0 top-1/2 h-[1px] bg-[#E2E8F0]"
-            aria-hidden="true"
-          />
-          <h1 className="relative z-10 bg-[#C8102E] text-white px-7 py-2 text-[22px] sm:text-[26px] font-bold tracking-tight rounded-[4px] inline-flex items-center gap-2 shadow-xs">
+        <div className="tpb-page-heading tone-blue">
+          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight inline-flex items-center justify-center gap-2">
             <Globe size={21} aria-hidden="true" />
             English Edition
           </h1>

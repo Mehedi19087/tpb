@@ -1,3 +1,4 @@
+import { getCategoryTone } from "@/lib/category-tone";
 import Link from "next/link";
 import { Clock, Newspaper } from "lucide-react";
 import PublicAd from "@/components/news/PublicAd";
@@ -159,7 +160,9 @@ export default function CategoryBlock({
 
   const categoryHref = `/category/${encodeURIComponent(category.slug)}`;
 
-  /* Variant 3: Full-width dark showcase band (#181A1E) */
+  const tone = getCategoryTone(category.slug);
+
+  /* Variant 3: Full-width dark showcase band */
   if (variant === "dark") {
     const featured = stories[0];
     const sideList = stories.slice(1, 5);
@@ -168,7 +171,7 @@ export default function CategoryBlock({
       <section
         id={`section-${category.slug}`}
         data-category={category.slug}
-        className="w-full bg-[#181A1E] text-white py-10 sm:py-12 my-8"
+        className={`tpb-showcase ${tone} w-full text-white py-10 sm:py-12 my-8`}
       >
         <div className="max-w-[1320px] mx-auto px-4">
           <SectionRibbon
@@ -256,7 +259,7 @@ export default function CategoryBlock({
       <section
         id={`section-${category.slug}`}
         data-category={category.slug}
-        className="max-w-[1320px] mx-auto px-4 py-7 border-b border-[#E5E7EB] dark:border-slate-800"
+        className={`tpb-category-panel ${tone} mx-auto px-4 sm:px-6 py-7`}
       >
         <SectionRibbon
           title={category.name}
@@ -329,7 +332,7 @@ export default function CategoryBlock({
     <section
       id={`section-${category.slug}`}
       data-category={category.slug}
-      className="max-w-[1320px] mx-auto px-4 py-7 border-b border-[#E5E7EB] dark:border-slate-800"
+      className={`tpb-category-panel ${tone} mx-auto px-4 sm:px-6 py-7`}
     >
       <SectionRibbon
         title={category.name}
