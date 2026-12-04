@@ -30,7 +30,7 @@ export const metadata = {
     images: ["/images/tpb-logo.jpg"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.ico?v=tpb",
   },
 };
 
