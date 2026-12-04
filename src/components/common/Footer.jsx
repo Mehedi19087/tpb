@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { useNews } from "@/components/news/NewsProvider";
 import { OFFICE_ADDRESS, PUBLICATION_CREDITS, withPublicationCredits } from "@/lib/publication";
@@ -89,11 +87,11 @@ export default function Footer({ editorialBoard: propEditorialBoard } = {}) {
       <div className="tpb-footer-bottom">
         <div className="site-width tpb-footer-bottom-inner">
           <nav className="tpb-footer-links" aria-label="গুরুত্বপূর্ণ লিংক">
-            <Link href="/about">আমাদের সম্পর্কে</Link>
-            <Link href="/privacy">গোপনীয়তা নীতি</Link>
-            <Link href="/terms">শর্তাবলি</Link>
-            <Link href="/contact">যোগাযোগ</Link>
-            <Link href="/advertise">বিজ্ঞাপন</Link>
+            <Link to="/about">আমাদের সম্পর্কে</Link>
+            <Link to="/privacy">গোপনীয়তা নীতি</Link>
+            <Link to="/terms">শর্তাবলি</Link>
+            <Link to="/contact">যোগাযোগ</Link>
+            <Link to="/advertise">বিজ্ঞাপন</Link>
           </nav>
           <p>© ২০২৬ দ্য পলিটিক্যাল ব্রিফ (TPB NEWS)। সর্বস্বত্ব সংরক্ষিত।</p>
         </div>

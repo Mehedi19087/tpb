@@ -1,14 +1,11 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import { MapPin, Search } from "lucide-react";
 import { divisions } from "@/data/locations";
 import { mockNews } from "@/data/mockNews";
 
 export default function SamagraBangladeshSection() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [selectedDivision, setSelectedDivision] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [selectedUpazila, setSelectedUpazila] = useState("");
@@ -24,7 +21,7 @@ export default function SamagraBangladeshSection() {
     if (selectedDivision) params.set("division", selectedDivision);
     if (selectedDistrict) params.set("district", selectedDistrict);
     if (selectedUpazila) params.set("upazila", selectedUpazila);
-    router.push(`/category/samagrabangladesh?${params.toString()}`);
+    navigate(`/category/samagrabangladesh?${params.toString()}`);
   };
 
   const regionalNews = mockNews.filter(
@@ -54,7 +51,7 @@ export default function SamagraBangladeshSection() {
             </span>
           </div>
           <Link
-            href="/category/samagrabangladesh"
+            to="/category/samagrabangladesh"
             className="text-2xl sm:text-3xl font-black text-gray-950 hover:text-[#e5252a] transition font-serif"
           >
             দেশজুড়ে
@@ -66,7 +63,7 @@ export default function SamagraBangladeshSection() {
           {divisionList.map((divName) => (
             <Link
               key={divName}
-              href={`/category/samagrabangladesh?division=${encodeURIComponent(divName)}`}
+              to={`/category/samagrabangladesh?division=${encodeURIComponent(divName)}`}
               className="text-xs font-medium px-3 py-1 bg-gray-100 hover:bg-red-50 hover:text-[#e5252a] rounded-full transition duration-150"
             >
               {divName}
@@ -149,7 +146,7 @@ export default function SamagraBangladeshSection() {
             className="group bg-white rounded-xl border border-gray-200/80 overflow-hidden shadow-2xs hover:shadow-md transition duration-200 flex flex-col justify-between"
           >
             <div>
-              <Link href={`/news/${news.id}`} className="block overflow-hidden">
+              <Link to={`/news/${news.id}`} className="block overflow-hidden">
                 <div className="aspect-[16/10] overflow-hidden bg-gray-100">
                   <img
                     src={news.image}
@@ -168,7 +165,7 @@ export default function SamagraBangladeshSection() {
                     {news.subCategory}
                   </span>
                 </div>
-                <Link href={`/news/${news.id}`}>
+                <Link to={`/news/${news.id}`}>
                   <h4 className="text-base font-bold text-gray-900 group-hover:text-[#e5252a] transition line-clamp-2 leading-snug">
                     {news.title}
                   </h4>

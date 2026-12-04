@@ -1,11 +1,11 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ChevronRight, Camera, Play, ArrowRight } from "lucide-react";
 import PublicAd from "@/components/news/PublicAd";
 
 export function Brand({ english = false, className = "", imgClassName = "" }) {
   return (
     <Link
-      href={english ? "/en" : "/"}
+      to={english ? "/en" : "/"}
       className={`inline-flex items-center gap-3 ${className}`}
       aria-label={
         english
@@ -38,7 +38,7 @@ export function SectionRibbon({
       <span className="tpb-section-ribbon-rule" aria-hidden="true" />
       <h2 className="tpb-section-ribbon-badge">
         {href ? (
-          <Link href={href} className="tpb-section-ribbon-title-link">
+          <Link to={href} className="tpb-section-ribbon-title-link">
             {title}
           </Link>
         ) : (
@@ -46,7 +46,7 @@ export function SectionRibbon({
         )}
       </h2>
       {href && (
-        <Link href={href} className="tpb-section-ribbon-more">
+        <Link to={href} className="tpb-section-ribbon-more">
           <span>{moreLabel}</span>
           <ArrowRight size={14} className="shrink-0" />
         </Link>
@@ -66,7 +66,7 @@ export function PageHeading({ title, links = [], children }) {
       {links.length > 0 && (
         <nav aria-label={`${title} বিভাগ`} className="subnav">
           {links.map((l) => (
-            <Link key={l.label} href={l.href}>
+            <Link key={l.label} to={l.href}>
               {l.label}
             </Link>
           ))}
@@ -81,7 +81,7 @@ export function SectionHeading({ title, href, children }) {
   return (
     <div className="section-heading">
       <h2>
-        <Link href={href}>
+        <Link to={href}>
           {title}
           <ChevronRight size={22} />
         </Link>
@@ -102,7 +102,7 @@ export function NewsCard({
     <article
       className={`news-card card-${variant} ${!news.image ? "card-text" : ""}`}
     >
-      <Link href={`/news/${encodeURIComponent(news.id)}`} className="card-link">
+      <Link to={`/news/${encodeURIComponent(news.id)}`} className="card-link">
         {news.image && (
           <div className="news-image">
             <img
@@ -149,7 +149,7 @@ export function MostRead({ title = "সর্বাধিক পঠিত", arti
     <section className="most-read">
       <SectionRibbon title={title} />
       {list.map((n, i) => (
-        <Link href={`/news/${encodeURIComponent(n.id)}`} key={n.id}>
+        <Link to={`/news/${encodeURIComponent(n.id)}`} key={n.id}>
           <span>{(i + 1).toLocaleString("bn-BD")}</span>
           <h3>{n.title}</h3>
         </Link>

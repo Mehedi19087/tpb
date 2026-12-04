@@ -1,8 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import {
   LayoutDashboard,
   FilePlus2,
@@ -19,7 +16,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { FacebookIcon } from "@/components/common/SocialIcons.jsx";
-import { AdminAuthProvider, useAdminAuth } from "@/lib/admin-auth.js";
+import { useAdminAuth } from "@/lib/admin-auth";
 import { clearTokens, isOwnerRole } from "@/lib/api-client.js";
 
 const BASE_NAV = [
@@ -55,29 +52,15 @@ function getRoleLabel(role) {
 }
 
 function AdminShell({ children }) {
-  const { user, loading, logout } = useAdminAuth();
-  const router = useRouter();
-  const pathname = usePathname();
+  const { user, logout } = useAdminAuth();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push("/admin/login");
-    }
-  }, [loading, user, router]);
-
-  if (loading || !user) {
-    return (
-      <div className="min-h-screen grid place-items-center bg-[#F8FAFC] text-sm text-slate-500 font-sans">
-        লোড হচ্ছে…
-      </div>
-    );
-  }
 
   const handleLogout = async () => {
     await logout();
     clearTokens();
-    router.push("/admin/login");
+    navigate("/admin/login");
   };
 
   const navItems = [
@@ -104,7 +87,7 @@ function AdminShell({ children }) {
         }`}
       >
         <div className="px-4 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
-          <Link href="/admin/dashboard" className="flex items-center gap-2.5 group min-w-0">
+          <Link to="/admin/dashboard" className="flex items-center gap-2.5 group min-w-0">
             <img
               src="/images/tpb-logo.jpg"
               alt="দ্য পলিটিক্যাল ব্রিফ"
@@ -135,7 +118,7 @@ function AdminShell({ children }) {
             return (
               <Link
                 key={href}
-                href={href}
+                to={href}
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors ${
                   active
@@ -157,7 +140,7 @@ function AdminShell({ children }) {
           </div>
           <div className="mt-2 flex items-center gap-2">
             <Link
-              href="/"
+              to="/"
               target="_blank"
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs text-[#1F2937] border border-[#E2E8F0] bg-white rounded hover:bg-slate-50 transition-colors"
             >

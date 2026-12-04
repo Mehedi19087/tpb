@@ -51,7 +51,7 @@ export const categoryOrder = [
 ];
 
 export function categoryHref(slug) {
-  return specialPages[slug] || `/category/${encodeURIComponent(slug)}`;
+  return Object.hasOwn(specialPages, slug) ? specialPages[slug] : `/category/${encodeURIComponent(slug)}`;
 }
 
 export function navigationItems(categories) {

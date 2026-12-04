@@ -1,16 +1,5 @@
 // Admin REST API client for TPB News (The Political Brief).
-// Works with process.env.NEWS_API_BASE_URL and process.env.NEWS_TENANT_SLUG.
-
-export const API_BASE = (
-  process.env.NEXT_PUBLIC_NEWS_API_BASE_URL ||
-  process.env.NEWS_API_BASE_URL ||
-  "https://newspaper.167.86.79.144.sslip.io"
-).replace(/\/+$/, "");
-
-export const TENANT_SLUG =
-  process.env.NEXT_PUBLIC_NEWS_TENANT_SLUG ||
-  process.env.NEWS_TENANT_SLUG ||
-  "tpb";
+import { API_BASE, TENANT_SLUG } from "./api-config.js";
 
 const TOKEN_KEY = "tpb_access_token";
 const REFRESH_KEY = "tpb_refresh_token";

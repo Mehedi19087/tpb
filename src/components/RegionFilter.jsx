@@ -1,6 +1,5 @@
-"use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { MapPin, Search } from "lucide-react";
 import { divisions } from "@/data/locations";
 import { districtSlug } from "@/lib/districts";
@@ -8,7 +7,7 @@ import { districtSlug } from "@/lib/districts";
 export default function RegionFilter({ category, initialDivision, initialDistrict }) {
   const [division, setDivision] = useState(initialDivision);
   const [district, setDistrict] = useState(initialDistrict);
-  const router = useRouter();
+  const navigate = useNavigate();
   const selected = divisions.find((d) => d.name === division);
 
   return (
@@ -20,7 +19,7 @@ export default function RegionFilter({ category, initialDivision, initialDistric
         if (division) params.set("division", division);
         if (district) params.set("district", district);
         const path = `/category/${encodeURIComponent(category)}`;
-        router.push(params.size ? `${path}?${params}` : path);
+        navigate(params.size ? `${path}?${params}` : path);
       }}
     >
       <div className="flex items-center gap-2 md:mr-auto shrink-0">

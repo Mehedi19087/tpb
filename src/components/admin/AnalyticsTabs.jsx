@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 
 const TABS = [
   { href: "/admin/analytics", label: "ওভারভিউ" },
@@ -12,7 +9,7 @@ const TABS = [
 ];
 
 export function AnalyticsTabs() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
 
   return (
     <div className="flex gap-2 mb-6 border-b border-[#E2E8F0] overflow-x-auto text-xs">
@@ -21,7 +18,7 @@ export function AnalyticsTabs() {
         return (
           <Link
             key={t.href}
-            href={t.href}
+            to={t.href}
             className={`px-4 py-2 border-b-2 -mb-px whitespace-nowrap transition-colors ${
               active
                 ? "border-[#C8102E] text-[#C8102E] font-bold"

@@ -1,13 +1,11 @@
-"use client";
-
 import { getCategoryTone } from "@/lib/category-tone";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useNews } from "@/components/news/NewsProvider";
 
 const MAX_SIRONAM_ITEMS = 10;
 
 export default function BreakingTicker({ english = false }) {
-  const { articles = [] } = useNews();
+  const { articles = [], loading } = useNews();
 
   const breaking = [];
   const regular = [];
@@ -40,7 +38,7 @@ export default function BreakingTicker({ english = false }) {
           <span className="tpb-sironam-label">{badgeText}</span>
 
           {displayedItems.length === 0 ? (
-            <p className="tpb-sironam-message">{emptyText}</p>
+            <p className="tpb-sironam-message">{loading ? (english ? "Loading…" : "লোড হচ্ছে…") : emptyText}</p>
           ) : (
             <div className={`tpb-sironam-viewport${scrolls ? "" : " is-static"}`}>
               <div className="tpb-sironam-track">
@@ -50,7 +48,7 @@ export default function BreakingTicker({ english = false }) {
                   return (
                     <Link
                       key={`${item.id}-${idx}`}
-                      href={`/news/${encodeURIComponent(item.id)}`}
+                      to={`/news/${encodeURIComponent(item.id)}`}
                       className="tpb-sironam-item"
                       aria-hidden={isClone ? "true" : undefined}
                       tabIndex={isClone ? -1 : undefined}

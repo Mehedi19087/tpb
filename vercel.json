@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/news/:path+{/}?",
+      "destination": "https://newspaper.167.86.79.144.sslip.io/api/news/:path+/"
+    },
+    {
+      "source": "/api/accounts/:path+{/}?",
+      "destination": "https://newspaper.167.86.79.144.sslip.io/api/accounts/:path+/"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

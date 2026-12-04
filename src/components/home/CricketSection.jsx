@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const cricketNews = {
   main: {
@@ -25,7 +25,7 @@ export default function CricketSection() {
       {/* Category Title with red underline */}
       <div className="border-b border-gray-200 mb-4 pb-1">
         <Link
-          href="/category/sport"
+          to="/category/sport"
           className="text-xl sm:text-2xl font-black text-gray-900 border-b-2 border-[#e5252a] pb-1.5 inline-block hover:text-[#e5252a] transition"
         >
           ক্রিকেট
@@ -35,7 +35,7 @@ export default function CricketSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Main Cricket Story (Left 7 Cols) */}
         <div className="lg:col-span-7">
-          <Link href={`/news/${cricketNews.main.id}`} className="group block">
+          <Link to={`/news/${cricketNews.main.id}`} className="group block">
             <div className="aspect-[16/10] overflow-hidden bg-gray-100 mb-2.5">
               <img
                 src={cricketNews.main.image}
@@ -54,7 +54,7 @@ export default function CricketSection() {
 
         {/* 2 Side Cards (Right 5 Cols) */}
         <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          <Link href={`/news/${cricketNews.side1.id}`} className="group block">
+          <Link to={`/news/${cricketNews.side1.id}`} className="group block">
             <div className="aspect-[4/3] overflow-hidden bg-gray-100 mb-2">
               <img
                 src={cricketNews.side1.image}
@@ -67,7 +67,7 @@ export default function CricketSection() {
             </h4>
           </Link>
 
-          <Link href={`/news/${cricketNews.side2.id}`} className="group block">
+          <Link to={`/news/${cricketNews.side2.id}`} className="group block">
             <div className="aspect-[4/3] overflow-hidden bg-gray-100 mb-2">
               <img
                 src={cricketNews.side2.image}

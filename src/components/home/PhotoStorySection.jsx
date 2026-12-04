@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Camera } from "lucide-react";
 import SectionRibbon from "@/components/home/SectionRibbon";
 
@@ -50,7 +50,7 @@ export default function PhotoStorySection({ articles = [] }) {
               key={story.id}
               className="group relative rounded-[4px] overflow-hidden bg-[#181A1E]"
             >
-              <Link href={targetHref} className="block relative aspect-[4/3]">
+              <Link to={targetHref} className="block relative aspect-[4/3]">
                 {story.image ? (
                   <img
                     src={story.image}

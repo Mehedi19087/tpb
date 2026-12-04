@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 
 export default function SectionRibbon({
@@ -22,7 +22,7 @@ export default function SectionRibbon({
       <span aria-hidden="true" className={`flex-1 h-[2px] ${lineClass}`} />
       <div className="px-3 shrink-0">
         {href ? (
-          <Link href={href} className={pillClass}>
+          <Link to={href} className={pillClass}>
             {title}
           </Link>
         ) : (
@@ -33,7 +33,7 @@ export default function SectionRibbon({
 
       {moreHref && !compact && (
         <Link
-          href={moreHref}
+          to={moreHref}
           className={`hidden sm:inline-flex items-center gap-1 text-[13px] font-bold pl-3 shrink-0 transition-colors ${
             dark
               ? "text-gray-300 hover:text-white"

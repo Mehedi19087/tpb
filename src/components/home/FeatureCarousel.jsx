@@ -1,8 +1,6 @@
-"use client";
-
 import { getCategoryTone } from "@/lib/category-tone";
 import { useRef } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 
 export default function FeatureCarousel({ articles = [] }) {
@@ -50,10 +48,10 @@ export default function FeatureCarousel({ articles = [] }) {
               className={`tpb-feature-card ${getCategoryTone(item.category, item.categoryLabel)} group snap-start shrink-0 w-[78%] sm:w-[calc((100%-16px)/2)] md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-64px)/5)] flex flex-col`}
             >
               <Link
-                href={`/news/${encodeURIComponent(item.id)}`}
+                to={`/news/${encodeURIComponent(item.id)}`}
                 className="block"
               >
-                <div className="aspect-[4/3] w-full rounded-[4px] overflow-hidden bg-[#F3F4F6] dark:bg-slate-800 relative">
+                <div className="aspect-[4/3] w-full rounded-[4px] overflow-hidden bg-(--tpb-home-inset) relative">
                   {item.image ? (
                     <img
                       src={item.image}
@@ -62,7 +60,7 @@ export default function FeatureCarousel({ articles = [] }) {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#9CA3AF] bg-[#F3F4F6] dark:bg-slate-800">
+                    <div className="w-full h-full flex items-center justify-center text-(--tpb-home-muted)">
                       <Newspaper size={28} />
                     </div>
                   )}
@@ -72,9 +70,9 @@ export default function FeatureCarousel({ articles = [] }) {
                   <span className="tpb-topic-chip mt-3">{item.categoryLabel}</span>
                 )}
 
-                <h3 className="mt-2.5 text-[18px] sm:text-[19px] leading-[1.38] font-bold text-[#111315] dark:text-slate-100 group-hover:text-[#C8102E] dark:group-hover:text-[#FF4D6A] transition-colors line-clamp-3">
+                <h3 className="mt-2.5 text-[18px] sm:text-[19px] leading-[1.38] font-bold text-slate-100 group-hover:text-(--tpb-home-accent) transition-colors line-clamp-3">
                   {item.isLive && (
-                    <span className="text-[#C8102E] mr-1">● সরাসরি:</span>
+                    <span className="text-(--tpb-home-accent) mr-1">● সরাসরি:</span>
                   )}
                   {item.title}
                 </h3>

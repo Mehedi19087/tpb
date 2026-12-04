@@ -1,14 +1,13 @@
 import { getCategoryTone } from "@/lib/category-tone";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Clock, Newspaper } from "lucide-react";
-import PublicAd from "@/components/news/PublicAd";
 import SectionRibbon from "@/components/home/SectionRibbon";
 
 function OverlayFeatureCard({ story, large = false }) {
   return (
     <article className="group relative h-full rounded-[4px] overflow-hidden bg-[#181A1E]">
       <Link
-        href={`/news/${encodeURIComponent(story.id)}`}
+        to={`/news/${encodeURIComponent(story.id)}`}
         className={`block relative w-full h-full ${
           large
             ? "aspect-[16/11] lg:aspect-auto lg:min-h-[380px]"
@@ -60,23 +59,17 @@ function OverlayFeatureCard({ story, large = false }) {
   );
 }
 
-function HorizontalThumbCard({ story, dark = false }) {
+function HorizontalThumbCard({ story }) {
   return (
     <article
-      className={`group py-3.5 first:pt-0 last:pb-0 ${
-        dark
-          ? "border-b border-white/10 last:border-b-0"
-          : "border-b border-[#E5E7EB] dark:border-slate-800 last:border-b-0"
-      }`}
+      className="group py-3.5 first:pt-0 last:pb-0 border-b border-(--tpb-home-line) last:border-b-0"
     >
       <Link
-        href={`/news/${encodeURIComponent(story.id)}`}
+        to={`/news/${encodeURIComponent(story.id)}`}
         className="flex items-start gap-3.5"
       >
         <div
-          className={`w-[112px] sm:w-[122px] aspect-[4/3] rounded-[4px] overflow-hidden shrink-0 ${
-            dark ? "bg-white/10" : "bg-[#F3F4F6] dark:bg-slate-800"
-          }`}
+          className="w-[112px] sm:w-[122px] aspect-[4/3] rounded-[4px] overflow-hidden shrink-0 bg-(--tpb-home-inset)"
         >
           {story.image ? (
             <img
@@ -86,7 +79,7 @@ function HorizontalThumbCard({ story, dark = false }) {
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[#9CA3AF]">
+            <div className="w-full h-full flex items-center justify-center text-(--tpb-home-muted)">
               <Newspaper size={20} />
             </div>
           )}
@@ -94,20 +87,14 @@ function HorizontalThumbCard({ story, dark = false }) {
 
         <div className="min-w-0 flex-1">
           <h4
-            className={`text-[16px] sm:text-[17px] leading-[1.38] font-bold transition-colors line-clamp-3 ${
-              dark
-                ? "text-[#F9FAFB] group-hover:text-[#FF4D6A]"
-                : "text-[#111315] dark:text-slate-100 group-hover:text-[#C8102E] dark:group-hover:text-[#FF4D6A]"
-            }`}
+            className="text-[16px] sm:text-[17px] leading-[1.38] font-bold text-slate-100 group-hover:text-(--tpb-home-accent) transition-colors line-clamp-3"
           >
             {story.title}
           </h4>
           {story.publishedAt && (
             <time
               dateTime={story.publishedISO}
-              className={`mt-1.5 inline-flex items-center gap-1 text-[12px] ${
-                dark ? "text-[#9CA3AF]" : "text-[#6B7280] dark:text-slate-400"
-              }`}
+              className="mt-1.5 inline-flex items-center gap-1 text-[12px] text-(--tpb-home-muted)"
             >
               <Clock size={11} />
               {story.publishedAt}
@@ -122,22 +109,21 @@ function HorizontalThumbCard({ story, dark = false }) {
 function CompactSideList({ stories = [] }) {
   return (
     <div className="space-y-4">
-      <PublicAd slot="SIDEBAR" />
       {stories.length > 0 && (
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60 border border-[#E5E7EB] dark:border-slate-800 rounded-[4px] p-4">
+        <div className="divide-y divide-(--tpb-home-line) bg-(--tpb-home-inset) border border-(--tpb-home-line) rounded-[4px] p-4">
           {stories.map((story) => (
             <article key={story.id} className="group py-2.5 first:pt-0 last:pb-0">
               <Link
-                href={`/news/${encodeURIComponent(story.id)}`}
+                to={`/news/${encodeURIComponent(story.id)}`}
                 className="block"
               >
-                <h4 className="text-[15px] leading-[1.4] font-bold text-[#111315] dark:text-slate-100 group-hover:text-[#C8102E] dark:group-hover:text-[#FF4D6A] transition-colors line-clamp-2">
+                <h4 className="text-[15px] leading-[1.4] font-bold text-slate-100 group-hover:text-(--tpb-home-accent) transition-colors line-clamp-2">
                   {story.title}
                 </h4>
                 {story.publishedAt && (
                   <time
                     dateTime={story.publishedISO}
-                    className="mt-1 block text-[11px] text-[#6B7280] dark:text-slate-400"
+                    className="mt-1 block text-[11px] text-(--tpb-home-muted)"
                   >
                     {story.publishedAt}
                   </time>
@@ -190,7 +176,7 @@ export default function CategoryBlock({
               {/* Left 50%: Large Featured Card with White Title */}
               <article className="group">
                 <Link
-                  href={`/news/${encodeURIComponent(featured.id)}`}
+                  to={`/news/${encodeURIComponent(featured.id)}`}
                   className="block"
                 >
                   <div className="aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-white/10">
@@ -207,7 +193,7 @@ export default function CategoryBlock({
                       </div>
                     )}
                   </div>
-                  <h3 className="mt-4 text-[24px] sm:text-[28px] leading-[1.32] font-bold text-white group-hover:text-[#FF4D6A] transition-colors">
+                  <h3 className="mt-4 text-[24px] sm:text-[28px] leading-[1.32] font-bold text-white group-hover:text-(--tpb-home-accent) transition-colors">
                     {featured.title}
                   </h3>
                 </Link>
@@ -221,9 +207,9 @@ export default function CategoryBlock({
                 {featured.publishedAt && (
                   <time
                     dateTime={featured.publishedISO}
-                    className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] text-[#9CA3AF]"
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] text-(--tpb-home-muted)"
                   >
-                    <Clock size={12} className="text-[#C8102E]" />
+                    <Clock size={12} className="text-(--tpb-home-accent)" />
                     {featured.publishedAt}
                   </time>
                 )}
@@ -232,7 +218,7 @@ export default function CategoryBlock({
               {/* Right 50%: 4 Horizontal Cards with Light Titles */}
               <div className="lg:border-l lg:border-white/10 lg:pl-7">
                 {sideList.map((story) => (
-                  <HorizontalThumbCard key={story.id} story={story} dark />
+                  <HorizontalThumbCard key={story.id} story={story} />
                 ))}
               </div>
             </div>
@@ -284,10 +270,10 @@ export default function CategoryBlock({
             {bottomCards.map((story) => (
               <article key={story.id} className="group flex flex-col">
                 <Link
-                  href={`/news/${encodeURIComponent(story.id)}`}
+                  to={`/news/${encodeURIComponent(story.id)}`}
                   className="block"
                 >
-                  <div className="aspect-[4/3] w-full rounded-[4px] overflow-hidden bg-[#F3F4F6] dark:bg-slate-800">
+                  <div className="aspect-[4/3] w-full rounded-[4px] overflow-hidden bg-(--tpb-home-inset)">
                     {story.image ? (
                       <img
                         src={story.image}
@@ -296,19 +282,19 @@ export default function CategoryBlock({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#9CA3AF]">
+                      <div className="w-full h-full flex items-center justify-center text-(--tpb-home-muted)">
                         <Newspaper size={24} />
                       </div>
                     )}
                   </div>
-                  <h4 className="mt-2.5 text-[17px] sm:text-[18px] leading-[1.38] font-bold text-[#111315] dark:text-slate-100 group-hover:text-[#C8102E] dark:group-hover:text-[#FF4D6A] transition-colors line-clamp-3">
+                  <h4 className="mt-2.5 text-[17px] sm:text-[18px] leading-[1.38] font-bold text-slate-100 group-hover:text-(--tpb-home-accent) transition-colors line-clamp-3">
                     {story.title}
                   </h4>
                 </Link>
                 {story.publishedAt && (
                   <time
                     dateTime={story.publishedISO}
-                    className="mt-1.5 text-[12px] text-[#6B7280] dark:text-slate-400"
+                    className="mt-1.5 text-[12px] text-(--tpb-home-muted)"
                   >
                     {story.publishedAt}
                   </time>
@@ -344,19 +330,19 @@ export default function CategoryBlock({
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] gap-6 items-center">
           <OverlayFeatureCard story={featured} />
           <div className="space-y-3">
-            <Link href={`/news/${encodeURIComponent(featured.id)}`}>
-              <h3 className="text-[24px] sm:text-[28px] leading-[1.32] font-bold text-[#111315] dark:text-white hover:text-[#C8102E] transition-colors">
+            <Link to={`/news/${encodeURIComponent(featured.id)}`}>
+              <h3 className="text-[24px] sm:text-[28px] leading-[1.32] font-bold text-slate-100 hover:text-(--tpb-home-accent) transition-colors">
                 {featured.title}
               </h3>
             </Link>
             {featured.subtitle && (
-              <p className="text-[16px] text-[#4B5563] dark:text-slate-300 leading-[1.65]">
+              <p className="text-[16px] text-slate-300 leading-[1.65]">
                 {featured.subtitle}
               </p>
             )}
             <Link
-              href={`/news/${encodeURIComponent(featured.id)}`}
-              className="inline-block text-[14px] font-bold text-[#C8102E] hover:underline"
+              to={`/news/${encodeURIComponent(featured.id)}`}
+              className="inline-block text-[14px] font-bold text-(--tpb-home-accent) hover:underline"
             >
               বিস্তারিত পড়ুন →
             </Link>

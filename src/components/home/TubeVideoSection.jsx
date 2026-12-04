@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Play, Clock, Video } from "lucide-react";
 import SectionRibbon from "@/components/home/SectionRibbon";
 
@@ -44,7 +44,7 @@ export default function TubeVideoSection({ articles = [] }) {
 
             return (
               <article key={item.id} className="group flex flex-col">
-                <Link href={targetHref} className="block">
+                <Link to={targetHref} className="block">
                   <div className="relative aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-black/60">
                     {item.image ? (
                       <img

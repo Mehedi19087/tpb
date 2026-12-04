@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays } from "lucide-react";
 import { publicationDate } from "@/lib/news-format";
@@ -91,7 +90,7 @@ export default function ArchiveCalendar({ today }) {
               <Link
                 key={date}
                 data-today={isToday}
-                href={`/archive?date=${date}`}
+                to={`/archive?date=${date}`}
                 aria-label={`${label} তারিখের সংবাদ`}
                 className={`h-11 sm:h-12 rounded-[4px] text-[15px] font-semibold flex items-center justify-center border transition-colors ${
                   isToday

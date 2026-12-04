@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 
 export default function EditorialStory({
@@ -14,7 +14,7 @@ export default function EditorialStory({
   if (variant === "lead") {
     return (
       <article className="group bg-white flex flex-col">
-        <Link href={href} className="block">
+        <Link to={href} className="block">
           {story.image && (
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#F8F9FA] mb-3.5">
               <img
@@ -59,7 +59,7 @@ export default function EditorialStory({
     return (
       <article className="group border-b border-[#E5E7EB] pb-5 mb-5 last:border-b-0 last:pb-0 last:mb-0">
         <Link
-          href={href}
+          to={href}
           className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start"
         >
           {story.image && (
@@ -105,7 +105,7 @@ export default function EditorialStory({
   if (variant === "horizontal") {
     return (
       <article className="group border-b border-[#E5E7EB] pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
-        <Link href={href} className="flex gap-3.5 items-start">
+        <Link to={href} className="flex gap-3.5 items-start">
           {story.image && (
             <div className="relative w-[112px] sm:w-[132px] shrink-0 aspect-[4/3] overflow-hidden rounded-[4px] bg-[#F8F9FA]">
               <img
@@ -147,7 +147,7 @@ export default function EditorialStory({
 
   return (
     <article className="group flex flex-col bg-white">
-      <Link href={href} className="flex flex-col h-full">
+      <Link to={href} className="flex flex-col h-full">
         {story.image && (
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#F8F9FA] mb-2.5">
             <img

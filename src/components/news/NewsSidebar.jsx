@@ -1,5 +1,5 @@
 import { getCategoryTone } from "@/lib/category-tone";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import PublicAd from "./PublicAd";
 import { SectionRibbon } from "@/components/common/NewsElements";
 
@@ -8,7 +8,7 @@ function SidebarListItem({ article }) {
   return (
     <li className="tpb-sidebar-item">
       <Link
-        href={`/news/${encodeURIComponent(article.id)}`}
+        to={`/news/${encodeURIComponent(article.id)}`}
         className="tpb-sidebar-link"
       >
         {article.image && (
@@ -29,7 +29,6 @@ function SidebarListItem({ article }) {
 
 export default function NewsSidebar({
   articles = [],
-  categories = [],
   relatedArticles = [],
 }) {
   const latest = articles.slice(0, 6);

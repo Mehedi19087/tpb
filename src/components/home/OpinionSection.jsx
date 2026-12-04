@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { mockNews } from "@/data/mockNews";
 import { Quote, Feather } from "lucide-react";
 
@@ -28,7 +26,7 @@ export default function OpinionSection() {
           </div>
         </div>
         <Link
-          href="/category/opinion"
+          to="/category/opinion"
           className="text-xs font-bold text-[#e5252a] hover:underline"
         >
           সকল মতামত পড়ুন →
@@ -63,7 +61,7 @@ export default function OpinionSection() {
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest block">
                 রবি ডাকুয়ার দৃষ্টিতে
               </span>
-              <Link href={`/news/${robiStory.id}`} className="block group">
+              <Link to={`/news/${robiStory.id}`} className="block group">
                 <h4 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-[#e5252a] transition leading-snug font-serif">
                   {robiStory.title}
                 </h4>
@@ -74,7 +72,7 @@ export default function OpinionSection() {
               <div className="text-xs text-gray-400 pt-2 flex items-center justify-between">
                 <span>{robiStory.publishedAt}</span>
                 <Link
-                  href={`/news/${robiStory.id}`}
+                  to={`/news/${robiStory.id}`}
                   className="text-xs font-bold text-[#e5252a] hover:underline"
                 >
                   সম্পূর্ণ কলাম পড়ুন →

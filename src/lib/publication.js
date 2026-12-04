@@ -22,7 +22,7 @@ export const PUBLICATION_CREDITS = [
 
 export function withPublicationCredits(members) {
   const normalize = (value) =>
-    (value || "").normalize("NFC").trim().toLowerCase().replace(/\s*[:ঃ]+\s*$/, "");
+    (value || "").normalize("NFC").trim().toLowerCase().replace(/\s*(?::|ঃ)+\s*$/, "");
   const credits = new Set(
     PUBLICATION_CREDITS.flatMap(({ role, englishRole, name, englishName }) =>
       [role, englishRole, name, englishName].map(normalize)

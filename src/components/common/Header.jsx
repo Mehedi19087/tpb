@@ -1,8 +1,5 @@
-"use client";
-
 import { useEffect, useState, useRef } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Home,
   Menu,
@@ -42,8 +39,8 @@ export default function Header({ english = false }) {
   const [drawerPath, setDrawerPath] = useState(null);
   const [searchPath, setSearchPath] = useState(null);
   const [query, setQuery] = useState("");
-  const router = useRouter();
-  const pathname = usePathname();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const closeDrawerRef = useRef(null);
   const searchInputRef = useRef(null);
 
@@ -68,7 +65,7 @@ export default function Header({ english = false }) {
     if (!searchOpen) return;
     searchInputRef.current?.focus();
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setSearchOpen(false);
+      if (e.key === "Escape") setSearchPath(null);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -82,7 +79,7 @@ export default function Header({ english = false }) {
     closeDrawerRef.current?.focus();
 
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key === "Escape") setDrawerPath(null);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -98,7 +95,7 @@ export default function Header({ english = false }) {
     if (!trimmed) return;
     setSearchOpen(false);
     setDrawerOpen(false);
-    router.push(`/search?q=${encodeURIComponent(trimmed)}`);
+    navigate(`/search?q=${encodeURIComponent(trimmed)}`);
   }
 
   return (
@@ -223,7 +220,7 @@ export default function Header({ english = false }) {
             {/* Center: Home icon + single horizontal scrollable category row */}
             <div className="tpb-nav-scroll">
               <Link
-                href="/"
+                to="/"
                 className={`tpb-nav-home ${pathname === "/" ? "is-active" : ""}`}
                 aria-label="প্রথম পাতা"
                 title="প্রথম পাতা"
@@ -236,7 +233,7 @@ export default function Header({ english = false }) {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     className={`tpb-nav-link ${active ? "is-active" : ""}`}
                     aria-current={active ? "page" : undefined}
                   >
@@ -372,7 +369,7 @@ export default function Header({ english = false }) {
               <p className="tpb-drawer-label">সংবাদ বিভাগ</p>
               <div className="tpb-drawer-grid">
                 <Link
-                  href="/"
+                  to="/"
                   onClick={() => setDrawerOpen(false)}
                   className={`tpb-drawer-link ${pathname === "/" ? "is-active" : ""}`}
                 >
@@ -381,7 +378,7 @@ export default function Header({ english = false }) {
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     onClick={() => setDrawerOpen(false)}
                     className={`tpb-drawer-link ${isNavItemActive(item) ? "is-active" : ""}`}
                   >
@@ -395,7 +392,7 @@ export default function Header({ english = false }) {
                 {specialLinks.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     onClick={() => setDrawerOpen(false)}
                     className={`tpb-drawer-link ${pathname === item.href ? "is-active" : ""}`}
                   >
@@ -406,7 +403,7 @@ export default function Header({ english = false }) {
 
               <div className="tpb-drawer-admin-wrap">
                 <Link
-                  href="/admin/login"
+                  to="/admin/login"
                   onClick={() => setDrawerOpen(false)}
                   className="tpb-drawer-admin-link"
                 >

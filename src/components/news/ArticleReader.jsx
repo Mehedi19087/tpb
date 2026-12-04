@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
 import {
   Headphones,
@@ -11,6 +10,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { plainParagraphs, safeUrl } from "@/lib/news-format";
+import { newsRequest } from "@/lib/news";
 
 export function formatTime(value) {
   if (!Number.isFinite(value) || value < 0) return "00:00";
@@ -50,7 +50,7 @@ export default function ArticleReader({
   useEffect(() => {
     const controller = new AbortController();
     // Count a detail view only after the article reaches a browser.
-    fetch(`/api/news/articles/${encodeURIComponent(id)}/view/`, {
+    newsRequest(`articles/${encodeURIComponent(id)}/view/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ referrer_url: document.referrer }),
@@ -68,12 +68,10 @@ export default function ArticleReader({
     const timer = setInterval(async () => {
       if (++attempts >= 12) clearInterval(timer);
       try {
-        const response = await fetch(
-          `/api/news/articles/${encodeURIComponent(id)}/`,
+        const data = await newsRequest(
+          `articles/${encodeURIComponent(id)}/`,
           { signal: controller.signal },
         );
-        if (!response.ok) return;
-        const data = await response.json();
         setMedia({
           url: safeUrl(data.audio_file_url),
           status: data.audio_status,
