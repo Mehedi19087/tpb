@@ -24,6 +24,16 @@ const STATUS_TABS = [
   { value: "REJECTED", label: "প্রত্যাখ্যাত" },
 ];
 
+const articleDateTimeFormatter = new Intl.DateTimeFormat("bn-BD", {
+  timeZone: "Asia/Dhaka",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
 function statusBadge(status) {
   switch (status) {
     case "PUBLISHED":
@@ -200,7 +210,7 @@ function ArticlesContent() {
                 <th className="px-4 py-3">শিরোনাম</th>
                 <th className="px-4 py-3">ক্যাটাগরি</th>
                 <th className="px-4 py-3">লেখক</th>
-                <th className="px-4 py-3">তারিখ</th>
+                <th className="px-4 py-3 whitespace-nowrap">তারিখ ও সময়</th>
                 <th className="px-4 py-3">স্ট্যাটাস</th>
                 <th className="px-4 py-3 text-right">পদক্ষেপ</th>
               </tr>
@@ -224,6 +234,8 @@ function ArticlesContent() {
                     [article.author?.first_name, article.author?.last_name]
                       .filter(Boolean)
                       .join(" ") || article.author?.email || "অজানা";
+                  const timestamp = article.published_at || article.created_at;
+                  const date = timestamp ? new Date(timestamp) : null;
                   return (
                     <tr key={article.id} className="hover:bg-neutral-50 transition-colors">
                       <td className="px-4 py-3 max-w-md">
@@ -248,9 +260,11 @@ function ArticlesContent() {
                         )}
                       </td>
                       <td className="px-4 py-3 text-neutral-500 whitespace-nowrap">
-                        {article.published_at
-                          ? new Date(article.published_at).toLocaleDateString("bn-BD")
-                          : new Date(article.created_at).toLocaleDateString("bn-BD")}
+                        {date && Number.isFinite(date.getTime()) ? (
+                          <time dateTime={date.toISOString()}>{articleDateTimeFormatter.format(date)}</time>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">{statusBadge(article.status)}</td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">
