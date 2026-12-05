@@ -5,7 +5,6 @@ import {
   ExternalLink,
   RefreshCw,
   Trash2,
-  Send,
   Eye,
   Key,
 } from "lucide-react";
@@ -22,7 +21,6 @@ export default function FacebookIntegrationPage() {
 
   const [recentArticles, setRecentArticles] = useState([]);
   const [loadingArticles, setLoadingArticles] = useState(false);
-  const [publishingSlug, setPublishingSlug] = useState(null);
   const [previewCardUrl, setPreviewCardUrl] = useState(null);
 
   const [tokenModalOpen, setTokenModalOpen] = useState(false);
@@ -120,28 +118,6 @@ export default function FacebookIntegrationPage() {
       setNotification({ type: "success", text: "পেজ সফলভাবে বিচ্ছিন্ন করা হয়েছে।" });
     } catch (err) {
       alert(err.message || "বিচ্ছিন্ন করা যায়নি");
-    }
-  };
-
-  const handlePublish = async (slug) => {
-    setPublishingSlug(slug);
-    try {
-      const res = await facebookApi.publishToFacebook(slug);
-      const success = res?.results?.some((r) => r.status === "SUCCESS");
-      if (success) {
-        setNotification({
-          type: "success",
-          text: "সংবাদটি ফেসবুকে সফলভাবে পোস্ট করা হয়েছে!",
-        });
-        loadArticles();
-      } else {
-        const errorMsg = res?.results?.[0]?.error || res?.detail || "পোস্ট ব্যর্থ হয়েছে";
-        setNotification({ type: "error", text: errorMsg });
-      }
-    } catch (err) {
-      setNotification({ type: "error", text: err.message || "পোস্ট করা যায়নি" });
-    } finally {
-      setPublishingSlug(null);
     }
   };
 
@@ -336,26 +312,14 @@ export default function FacebookIntegrationPage() {
                         )}
                       </td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">
-                        <div className="flex items-center justify-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handlePreviewPhotocard(art.slug)}
-                            className="inline-flex items-center gap-1 text-xs text-neutral-600 hover:text-neutral-900 border px-2 py-1 rounded hover:bg-neutral-100"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                            ফটোকার্ড
-                          </button>
-                          <Button
-                            size="sm"
-                            variant="default"
-                            onClick={() => handlePublish(art.slug)}
-                            disabled={publishingSlug === art.slug || pages.length === 0}
-                            className="text-xs h-7 px-2.5"
-                          >
-                            <Send className="w-3 h-3" />
-                            {publishingSlug === art.slug ? "পোস্ট হচ্ছে…" : "পোস্ট করুন"}
-                          </Button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handlePreviewPhotocard(art.slug)}
+                          className="inline-flex items-center gap-1 text-xs text-neutral-600 hover:text-neutral-900 border px-2 py-1 rounded hover:bg-neutral-100"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          ফটোকার্ড
+                        </button>
                       </td>
                     </tr>
                   ))}
